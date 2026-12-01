@@ -1,0 +1,64 @@
+
+{
+  "navbar": {
+    "home": "HOME",
+    "suits": "SUITS",
+    "casual": "CASUAL",
+    "trousers": "TROUSERS",
+    "categories": "ALL CATEGORIES",
+    "wishlist": "WISH LIST",
+    "orders": "TRACK ORDERS",
+    "about": "ABOUT",
+    "search": "Search in products",
+    "account": "MY ACCOUNT",
+    "welcomeBack": "Welcome Back",
+    "welcome": "WELCOME TO SAUDI",
+    "guest": "Welcome Guest",
+    "signIn": "SIGN IN",
+    "signOut": "Sign Out",
+    "createAccount": "Create Account",
+    "bag": "My Bag",
+    "discover": "DISCOVER SAUDI",
+    "searchTitle": "What are you looking for?",
+    "searchPlaceholder": "Search products...",
+    "clear": "CLEAR",
+    "popular": "POPULAR SEARCHES",
+    "results": "SEARCH RESULTS",
+    "searching": "Searching products...",
+    "notFound": "No products found. Try another search."
+  },
+
+  "hero": {
+  "eyebrow": "MODERN ESSENTIALS",
+  "title": "TIMELESS STYLE",
+  "subtitle": "FOR MODERN MEN",
+  "description": "Premium quality. Minimal design. Everyday essentials for a better you.",
+  "shop": "Shop Collection",
+  "story": "Our Story",
+  "tagline": "LESS, BUT BETTER."
+  },
+
+  "products": {
+  "title": "COLLECTION",
+  "description": "Curated essentials for the modern man.",
+  "all": "All",
+  "search": "SEARCH IN CATEGORY",
+  "price": "Price",
+  "min": "Min",
+  "max": "Max",
+  "apply": "MATCHING",
+  "loading": "Loading products...",
+  "retry": "Try Again",
+  "empty": "No products found in this collection.",
+  "categoriesError": "Failed to retrieve categories.",
+  "categoryNotFound": "Category not found.",
+  "fetchError": "An error occurred while retrieving data. Please try again."
+  },
+  "categories": {
+  "suits": "Suits & Blazers",
+  "casual": "Casual Luxury",
+  "trousers": "Essential Trousers"
+  }
+}
+
+

@@ -4,10 +4,11 @@ import { useSearchParams } from "react-router-dom";
 import { LoaderCircle ,Search } from "lucide-react";
 import { supabase } from "../supabase";
 import Card from "../components/Card";
+import { useTranslation } from "react-i18next";
 
 function Products() {
 
-
+  const { t } = useTranslation();
 
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -100,7 +101,7 @@ function Products() {
         setCategories(data ?? []);
       } catch (err) {
         console.error(err);
-        setError("Failed to retrieve categories.");
+        setError("products.categoriesError");
       } finally {
         setCategoriesLoading(false);
       }
@@ -123,7 +124,7 @@ function Products() {
 
         if (isActive){
         setProducts([]);
-        setError("Category not found.");
+        setError("products.categoryNotFound");
         setLoading(false);
         return;
         }
@@ -227,11 +228,11 @@ function Products() {
           className="pt-8 text-4xl font-light tracking-[0.11em] text-black sm:text-5xl sm:tracking-[0.2em] md:text-7xl"
           style={{ fontFamily: "'Playfair Display', serif" }}
         >
-          COLLECTION
+          {t("products.title")}
         </p>
 
         <p className="mt-3 text-sm font-normal tracking-wide text-[#737373] sm:text-base">
-          Curated essentials for the modern man.
+          {t("products.description")}
         </p>
       </div>
 
@@ -250,7 +251,7 @@ function Products() {
                 : "border-transparent text-[#737373] hover:border-[#A39585] hover:text-[#A39585]"
             }`}
           >
-            All
+           {t("products.all")}
           </button>
 
           {categories.map((cate) => (
@@ -277,7 +278,7 @@ function Products() {
          <input type="text"
          value={search} 
          onChange={(e)=>setSearch(e.target.value)}
-         placeholder="SEARCH IN CATEGORY"
+         placeholder={t("products.search")}
          className="focus:outline-none focus:ring-0" />
         </div>
 
@@ -286,7 +287,7 @@ function Products() {
         <div className="flex items-center justify-center gap-3 px-4">
 
           <span className="text-[10px] font-medium uppercase tracking-widest text-[#737373]">
-            Price
+            {t("products.price")}
           </span>
 
           <div className="flex items-center gap-2">
@@ -296,7 +297,7 @@ function Products() {
               value={minPrice}
               onChange={(e) => setMinPrice(e.target.value)}
               type="number"
-              placeholder="Min"
+              placeholder={t("products.min")}
               className="w-20 border-b border-[#D8D0C5] bg-transparent 
               px-2 py-2 text-sm text-[#171717] outline-none transition 
               placeholder:text-[#A39B90] focus:border-[#A39585]"
@@ -308,7 +309,7 @@ function Products() {
               value={maxPrice}
               onChange={(e) => setMaxPrice(e.target.value)}
               type="number"
-              placeholder="Max"
+              placeholder={t("products.max")}
               className="w-20 border-b border-[#D8D0C5]
               bg-transparent px-2 py-2 text-sm text-[#171717] 
               outline-none transition placeholder:text-[#A39B90]
@@ -322,7 +323,7 @@ function Products() {
               }}
               className="uppercase text-xs bg-black text-white py-2 px-4 hover:cursor-pointer"
             >
-              MATCHING
+              {t("products.apply")}
             </button>
 
 
@@ -342,7 +343,7 @@ function Products() {
       >
         <LoaderCircle className="h-10 w-10 animate-spin text-[#A39585]" />
         <p className="text-sm tracking-wide">
-          Loading products...
+         {t("products.loading")}
         </p>
       </div>
       ):
@@ -361,14 +362,14 @@ function Products() {
           }}
           className="border border-[#A39585] px-5 py-2 text-sm transition hover:bg-[#E7E2D9]"
         >
-          Try Again
+          {t("products.retry")}
         </button>
       </div>
       ):
       filtredProducts.length === 0 ?
       ( <div className="flex items-center justify-center bg-[#F7F5F0] pt-6">
           <p className="text-center text-zinc-500">
-             No products found in this collection.
+             {t("products.empty")}
           </p>
         </div>
       ):(

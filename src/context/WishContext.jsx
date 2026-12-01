@@ -118,23 +118,29 @@ function WishStateProvider({ children, storageKey, userId }) {
 
             if (isActive) {
                 setWishListItem(
-                    data.map(item => item.products).filter(Boolean)
+                    data?.map(item => item.products).filter(Boolean)
                 );
 
-                setWishLoading(false);
+              
             }
 
-        } catch (error) {
+        } catch (err) {
 
-            console.error("Wishlist loading error:", error);
+            console.error("Wishlist loading error:", err);
 
            
 
             if (isActive) {
-                setWishError(error.message);
+
+                setWishError(err.message);
                 setWishLoading(false);
+                setWishListItem([]);
             }
 
+        }finally{
+            if(isActive){
+                setWishLoading(false);
+            }
         }
 
     };

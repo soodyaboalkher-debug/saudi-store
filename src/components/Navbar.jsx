@@ -8,26 +8,40 @@ import {
   ShoppingBag,
   Menu,
   X,
+  LogIn,
   
 } from "lucide-react";
 
 import { useCart } from "../context/CartContext";
 
-import { useWish } from "../context/WishContext";
+
 
 import { useAuth } from "../context/AuthContext";
 import {  LogOut } from "lucide-react";
-
+import { useTranslation } from "react-i18next";
 
 
 export default function Navbar(){
 
+  const { t, i18n } = useTranslation();
 
-  const [accountOpen, setAccountOpen] = useState(false);
+  const isArabic = i18n.language === "ar";
+
+  useEffect(() => {
+  document.documentElement.dir = isArabic ? "rtl" : "ltr";
+  document.documentElement.lang = i18n.language;
+  }, [isArabic, i18n.language]);
+
+  const changeLanguage = () => {
+  i18n.changeLanguage(isArabic ? "en" : "ar");
+  };
+
+
+  
 
   const { user, loading } = useAuth();
 
-  const navigate = useNavigate();
+ 
   
 
 
@@ -41,23 +55,11 @@ export default function Navbar(){
   const suggestions = ["Suits", "Casual", "Trousers"];
 
   const{cartItems}=useCart();
-  const {wishListItem}=useWish();
+  
 
 
 
 
-  const handleLogout = async()=>{
-
-    
-
-    const {error} = await supabase.auth.signOut();
-
-    if(error){console.error(error.message ,'Logout error'); return;}
-
-    setAccountOpen(false);
-
-    navigate('/login');
-  }
 
 
 
@@ -126,16 +128,18 @@ export default function Navbar(){
 const iconClass =
   "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E5DED3] bg-white/80 text-[#292824] transition duration-300 hover:bg-[#EDE5D9]";
 
-const navLinks = [
-    { label: "HOME", to: "/" },
-    { label: "SUITS", to: "/products?category=suits" },
-    { label: "CASUAL", to: "/products?category=casual" },
-    { label: "TROUSERS", to: "/products?category=trousers" },
-    { label: "All CATEGORY" , to :"/products"},
-    { label: "WISH LIST" , to:"/favorit"},
-    { label: "MY ORDERS" , to:"/myorders"},
-    { label: "ABOUT", to: "/about" },
-  ];
+
+
+  const navLinks = [
+  { label: t("navbar.home"), to: "/" },
+  { label: t("navbar.suits"), to: "/products?category=suits" },
+  { label: t("navbar.casual"), to: "/products?category=casual" },
+  { label: t("navbar.trousers"), to: "/products?category=trousers" },
+  { label: t("navbar.categories"), to: "/products" },
+  
+ 
+  { label: t("navbar.about"), to: "/about" },
+];
 
 return (
     <nav className="fixed left-0 top-0 z-50 w-full border-b border-[#E5DED3]/70 bg-[#F7F5F0]/95 backdrop-blur-md">
@@ -160,15 +164,40 @@ return (
                 to={link.to}
                 className="border-b border-transparent py-2 text-[8px] 
                 font-sm tracking-[0.11em] text-[#555149] transition
-                 hover:border-[#A39585] hover:text-[#171717] lg:text-[11px]"
+                hover:border-[#A39585] hover:text-[#171717] lg:text-[11px]"
               >
                 {link.label}
               </Link>
             ))}
+
+            {!user && (
+              <Link
+                className="text-xs tracking-[0.11em] text-[#555149]
+                hover:border-b py-2 hover:text-[#171717] hover:border-[#A39585]"
+              to='/wishlist'
+              >{t('navbar.wishlist')}
+              </Link>
+            )}
+
+            {!user && (
+              <Link
+              to='/myorders'
+              className="border-b border-transparent py-2 text-[8px] 
+              font-sm tracking-[0.11em] text-[#555149] transition
+              hover:border-[#A39585] hover:text-[#171717] lg:text-[11px]"
+              >{t("navbar.orders")}</Link>
+            )}
           </div>
         </div>
 
         {/* Left Icons */}
+        <button
+          type="button"
+          onClick={changeLanguage}
+          className="text-sm font-medium"
+        >
+          {isArabic ? "English" : "العربية"}
+        </button>
         <div className="flex items-center gap-2 sm:gap-3">
           <button
             onClick={()=>{setSearchOpen(true)}}
@@ -189,7 +218,7 @@ return (
               group-hover:opacity-100
               group-hover:visible"
             >
-              search in products
+              {t("navbar.search")}
             </span>
           </button>
             
@@ -197,91 +226,22 @@ return (
 
           <div className="relative hidden sm:block">
 
-            <button
-              type="button"
-              aria-label="Account menu"
-              aria-expanded={accountOpen}
-              onClick={() => setAccountOpen(!accountOpen)}
+            {user ? (
+              
+            <Link
+              to='/account'
               className={iconClass}
             >
               <UserRound size={19} strokeWidth={1.6} />
-            </button>
-
-            {accountOpen && !loading && (
-              <div className="absolute right-0 top-full mt-3 w-64
-                rounded-xl border border-[#E5DED3] bg-[#F7F5F0]
-                p-4 shadow-xl z-50">
-
-                {user ? (
-                  <>
-                    <div className="border-b border-[#E5DED3] pb-5 mb-3">
-
-
-                      <p className="text-[12px] tracking-[0.2em] text-[#A39585] p-2">
-                        MY ACCOUNT
-                      </p>
-
-                      <p className="mt-2 text-sm font-medium text-[#171717] p-2">
-                        Welcome Back
-                      </p>
-
-                      <p className="mt-1 text-xs text-[#737373] break-all p-2">
-                        {user.email}
-                      </p>
-
-                  
-                    </div>
-
-                    
-
-
-
-                    <button
-                      type="button"
-                      onClick={handleLogout}
-                      className="flex w-full items-center gap-3
-                        py-3 text-sm text-red-700 hover:text-red-900"
-                    >
-                      <LogOut size={17} />
-                      Sign Out
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <div className="border-b border-[#E5DED3] pb-4 mb-3">
-                      <p className="text-[10px] tracking-[0.2em] text-[#A39585]">
-                        WELCOME TO SAUDI
-                      </p>
-
-                      <p className="mt-2 text-sm text-[#171717]">
-                        Welcome Guest
-                      </p>
-                    </div>
-
-                    <Link
-                      to="/login"
-                      onClick={() => setAccountOpen(false)}
-                      className="block bg-[#171717] py-3 text-center
-                        text-[10px] tracking-[0.2em] text-white
-                        hover:bg-[#A39585] transition"
-                    >
-                      SIGN IN
-                    </Link>
-
-                    <Link
-                      to="/register"
-                      onClick={() => setAccountOpen(false)}
-                      className="mt-3 block text-center text-xs
-                        text-[#737373] underline underline-offset-4
-                        hover:text-[#171717]"
-                    >
-                      Create Account
-                    </Link>
-                  </>
-                )}
-
-              </div>
+            </Link>
+            ):(
+              <Link 
+              className={iconClass}
+              to="/login">
+                <LogIn />
+              </Link>
             )}
+
 
           </div>
 
@@ -314,7 +274,7 @@ return (
               group-hover:opacity-100
               group-hover:visible"
             >
-              my bage
+              {t("navbar.bag")}
             </span>
           </Link>
 
@@ -353,6 +313,8 @@ return (
               </Link>
             ))}
 
+            
+
             {user ? (
 
               <div className="border-t border-[#E5DED3] pt-5">
@@ -366,7 +328,7 @@ return (
                   className="flex items-center gap-2 text-xs text-red-700"
                 >
                   <LogOut size={16} />
-                  SIGN OUT
+                  {t("navbar.signOut")}
                 </button>
 
               </div>
@@ -380,7 +342,7 @@ return (
                   onClick={() => setMenuOpen(false)}
                   className="text-xs tracking-[0.18em]"
                 >
-                  SIGN IN
+                  {t("navbar.signIn")}
                 </Link>
 
                 <Link
@@ -388,7 +350,7 @@ return (
                   onClick={() => setMenuOpen(false)}
                   className="text-xs tracking-[0.18em]"
                 >
-                  CREATE ACCOUNT
+                  {t("navbar.createAccount")}
                 </Link>
 
               </div>
@@ -406,7 +368,8 @@ return (
         <>
           {/* Overlay */}
           <div
-            className="fixed inset-0 z-40 bg-black/30 backdrop-blur-[2px]"
+            className="fixed inset-0 z-40 
+            bg-black/30 backdrop-blur-[2px]"
             onClick={() => setSearchOpen(false)}
           />
 
@@ -431,11 +394,11 @@ return (
               <div className="mb-6 flex items-center justify-between">
                 <div>
                   <p className="text-[10px] tracking-[0.25em] text-[#737373]">
-                    DISCOVER SAUDI
+                    {t("navbar.discover")}
                   </p>
 
                   <h2 className="mt-2 text-2xl text-[#171717] sm:text-3xl">
-                    What are you looking for?
+                    {t("navbar.searchTitle")}
                   </h2>
                 </div>
 
@@ -460,7 +423,7 @@ return (
                   autoFocus
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="Search products..."
+                  placeholder={t("navbar.searchPlaceholder")}
                   className="w-full bg-transparent text-sm 
                   text-[#171717] outline-none placeholder:text-[#A39B90]"
                 />
@@ -471,7 +434,7 @@ return (
                     onClick={() => setSearchTerm("")}
                     className="text-xs text-[#737373]"
                   >
-                    CLEAR
+                    {t("navbar.clear")}
                   </button>
                 )}
               </div>
@@ -480,7 +443,7 @@ return (
               {!searchTerm.trim() && (
                 <div className="mt-7">
                   <p className="mb-4 text-[10px] tracking-[0.2em] text-[#737373]">
-                    POPULAR SEARCHES
+                    {t("navbar.popular")}
                   </p>
 
                   <div className="flex flex-wrap gap-2">
@@ -502,12 +465,12 @@ return (
               {searchTerm.trim() && (
                 <div className="mt-7">
                   <p className="mb-4 text-[10px] tracking-[0.2em] text-[#737373]">
-                    SEARCH RESULTS
+                    {t("navbar.results")}
                   </p>
 
                   {searchLoading ? (
                     <p className="py-4 text-sm text-[#737373]">
-                      Searching products...
+                     {t("navbar.searching")}
                     </p>
                   ) : searchResults.length > 0 ? (
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -536,7 +499,7 @@ return (
                   ) : (
                     !searchLoading && (
                       <p className="py-4 text-sm text-[#737373]">
-                        No products found. Try another search.
+                        {t("navbar.notFound")}
                       </p>
                     )
                   )}

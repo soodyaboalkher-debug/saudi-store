@@ -18,7 +18,9 @@ import Checkoute from './pages/Checkoute'
 import OrderSuccess from './pages/OrderSuccess'
 import MyOrders from "./pages/MyOrders";
 import ScrollToTop from "./components/ScrollToTop";
-
+import Account from "./pages/Account";
+import ProtectedRoute from "./components/ProtectedRoute";
+import GuestRoute from "./components/GuestRoute";
 
 export default function App(){
 
@@ -42,7 +44,14 @@ export default function App(){
         
             <Route path="/products/:id" element={<ProductDetails/>} />
             <Route path="/cart" element={<CartProduct/>} />
-            <Route path="/favorit" element={<Wish/>} />
+            <Route
+              path="/wishlist"
+              element={
+                <GuestRoute>
+                  <Wish />
+                </GuestRoute>
+              }
+            />
 
            
 
@@ -50,8 +59,27 @@ export default function App(){
             <Route path="/register"  element={<Register/>}/>
             <Route path="/checkout"  element={<Checkoute/>}/>
             <Route path="/ordersuccess/:orderId" element={<OrderSuccess/>}/>
-            <Route path="/myorders" element={<MyOrders/>}/> 
+
+            <Route 
+             path="/myorders" 
+             element={
+             <GuestRoute>
+              <MyOrders/>
+             </GuestRoute>
+            }/> 
+
+
             <Route path="/about" element={<About/>}/> 
+            <Route 
+            path="/account" 
+            element={
+              <ProtectedRoute>
+
+                <Account/>
+
+              </ProtectedRoute>
+              
+              }/> 
           
           </Routes>
 
