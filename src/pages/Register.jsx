@@ -59,13 +59,13 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen w-full grid grid-cols-1 md:grid-cols-2 bg-[#F7F5F0]">
+    <div className="min-h-screen w-full grid grid-cols-1 md:grid-cols-2 bg-[#F7F5F0] mt-17">
 
       {/* IMAGE SIDE */}
 
       <div
-        className="hidden md:flex relative min-h-screen bg-cover bg-center bg-no-repeat
-        bg-[url('/YOUR-REGISTER-IMAGE.jpg')]"
+        className="hidden md:flex relative h-[700px] w-full bg-cover bg-top bg-no-repeat
+        bg-[url('/khalfea.jpg')] top-20 "
       >
 
         <div className="absolute inset-0 bg-black/15" />

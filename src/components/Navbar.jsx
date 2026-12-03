@@ -313,6 +313,24 @@ return (
               </Link>
             ))}
 
+            {!user && (
+              <>
+              <Link 
+              onClick={() => setMenuOpen(false)}
+              to='/myorders'
+              className="text-xs tracking-[0.18em] text-[#292824]"
+              >TRACK ORDER
+              </Link>
+
+              <Link 
+              onClick={() => setMenuOpen(false)}
+              to='/wishlist'
+              className="text-xs tracking-[0.18em] text-[#292824]"
+              >WISH LIST
+              </Link>
+              </>
+            )}
+
             
 
             {user ? (

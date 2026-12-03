@@ -23,7 +23,7 @@ import { supabase } from "../supabase";
 export default function Account() {
 
   // wish list 1
-  const {wishListItem ,wishLoading,wishError} = useWish();
+  const {wishListItem ,wishLoading,wishError ,deleteAllWish ,wishActionLoading ,retryWish} = useWish();
 
   let navigate = useNavigate();
 
@@ -618,11 +618,19 @@ export default function Account() {
               </div>
             )}
 
-            {wishError && (
-              <div>
-                {wishError}
-              </div>
+            {!wishLoading && wishError && (
+              <>
+                <div>
+                  {wishError}
+                </div>
+                <button
+                onClick={retryWish}
+                className="py-2 px-4 border">
+                  retry
+                </button>
+              </>
             )}
+         
 
             {!wishLoading &&
               !wishError &&
@@ -635,6 +643,22 @@ export default function Account() {
                     GO TO PRODUCTS
                   </Link>
                 </div>
+            )}
+
+            {wishListItem.length > 0 && (
+            <button
+                className="py-2 px-4 bg-black rounded-lg text-white hover:bg-red-900 text-xs mb-3"
+                onClick={deleteAllWish}
+                disabled={
+                    wishLoading ||
+                    wishActionLoading !== null ||
+                    wishListItem.length === 0
+                }
+            >
+                {wishActionLoading === "delete-all"
+                    ? "Clearing..."
+                    : "Clear Wishlist"}
+            </button>
             )}
 
 

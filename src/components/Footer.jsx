@@ -1,9 +1,11 @@
+import { User } from "lucide-react";
 import {
   FaFacebookF,
   FaInstagram,
   FaWhatsapp
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 
 const shopLinks =[
@@ -11,6 +13,7 @@ const shopLinks =[
   { name: "Casual", path: "/products?category=casual" },
   { name: "Suits & Blazers", path: "/products?category=suits" },
   { name: "Essential Trousers", path: "/products?category=trousers" },
+  
 ]
 
 
@@ -18,6 +21,8 @@ const shopLinks =[
 
 
 export default function Footer (){
+
+    const {user , loading} =useAuth()
 
 return(
 
@@ -38,13 +43,18 @@ return(
             <ul className="space-y-3 flex flex-col text-sm text-[#A39D94]">
 
                 {shopLinks.map(link => (
-                  <Link 
-                  to={link.path}
-                  key={link.name}
-                  className="hover:text-white transition-colors duration-300 cursor-pointer"
-                  >
-                    {link.name}
-                  </Link>
+
+                  <li key={link.name}>
+                    <Link 
+                    to={link.path}
+                    className="
+                    hover:text-white transition-colors 
+                    duration-300 cursor-pointer
+                    "
+                    >
+                        {link.name}
+                    </Link>
+                  </li>
                 ))}
           
           
@@ -60,6 +70,23 @@ return(
                 >
                     Contact Us
                 </li>
+
+                {user?.id && (
+                    <li>
+                        <Link to="/account">
+                            Account
+                        </Link>
+                    </li>
+                )}
+
+                {!user?.id && (
+                    <li>
+                        <Link to="/myorders">
+                            Track Order
+                        </Link>
+                    </li>
+                )}
+        
                 <li 
                 className="hover:text-white transition-colors duration-300 cursor-pointer"
                 >
@@ -78,13 +105,32 @@ return(
             </ul>
         </div>
 
-
+        {/* icon fac insta wats */}
         <div>
             <h3 className="text-sm font-semibold tracking-widest mb-5">FOLLOW US</h3>
-            <div  className="flex items-center gap-5 mt-4">
-                <FaFacebookF   className="text-lg text-[#A39D94] hover:text-white transition-colors duration-300 cursor-pointer"/>
-                <FaInstagram   className="text-lg text-[#A39D94] hover:text-white transition-colors duration-300 cursor-pointer"/>
-                <FaWhatsapp   className="text-lg text-[#A39D94] hover:text-white transition-colors duration-300 cursor-pointer"/>
+            <div className="flex items-center gap-5 mt-4">
+
+                <a href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook">
+                    <FaFacebookF className="text-lg text-[#A39D94] hover:text-white transition-colors" />
+                </a>
+
+                <a href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram">
+                    <FaInstagram className="text-lg text-[#A39D94] hover:text-white transition-colors" />
+                </a>
+
+                <a href="https://wa.me/201000000000"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp">
+                    <FaWhatsapp className="text-lg text-[#A39D94] hover:text-white transition-colors" />
+                </a>
+
             </div>
         </div>
 

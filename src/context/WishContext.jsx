@@ -259,14 +259,55 @@ function WishStateProvider({ children, storageKey, userId }) {
         }
     };
 
+   const deleteAllWish = async()=>{
+
+    if(wishLoading || wishError || wishActionLoading || wishActionError !== null){
+        return;
+    }
+
+    if(!userId){
+        setWishListItem([]);
+        return;
+    }
+
+    try{
+        setWishActionLoading("delete-all");
+        setWishActionError(null);
+
+        const {data , error} =await supabase
+        .from("wishlist_items")
+        .delete()
+        .eq("user_id" , userId)
+        .select("product_id")
+
+        if(error){
+            throw error;
+        }
+        setWishListItem([]);
+       
+
+    }catch(err){
 
 
+        console.error("Delete all wishlist error:", err);
+
+        setWishActionError(
+            "Could not clear your wishlist. Please try again."
+        );
+
+    }finally{
+
+        setWishActionLoading(false);
+
+    }
+   }
    
 
     return (
         <WishContext.Provider 
         value={{
         wishListItem,
+        deleteAllWish,
         wishLoading,
         wishError,
         retryWish,
