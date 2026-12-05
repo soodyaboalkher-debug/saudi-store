@@ -47,13 +47,13 @@ export const CartProvider = ({ children }) => {
 
 // المكوّن الداخلي: مسؤول عن إدارة السلة
 function CartStateProvider({ children, storageKey, userId }) {
-
+ 
  const [cartItems, setCartItems] = useState([]);
  const [cartLoading, setCartLoading] = useState(true);
 
  const [addLoading ,setAddLoading] = useState(false);
 
-
+// retrieve cart data
   useEffect(() => {
 
     let isActive = true;
@@ -99,6 +99,7 @@ function CartStateProvider({ children, storageKey, userId }) {
               products (
                 id,
                 name,
+                name_ar,
                 image_url
               ),
               sizes (
@@ -115,24 +116,30 @@ function CartStateProvider({ children, storageKey, userId }) {
 
         // تحويل البيانات لشكل React
         const formattedCart = (data ?? [])
-          .map((item) => {
+          .map((table) => {
 
-            const variant = item.product_variants;
-            const product = variant?.products;
+         
 
-            if (!variant || !product) return null;
+            const product_variant = table.product_variants;
+            const products = product_variant?.products;
+
+              
+
+            if (!product_variant || !products) return null;
 
             return {
-              id: product.id,
-              name: product.name,
-              image_url: product.image_url,
+              id: products.id,
+              name:products.name,
+              name_ar:products.name_ar,
+              
+              image_url: products.image_url,
 
-              variantId: item.variant_id,
-              size: variant.sizes?.name ?? "Size",
+              variantId: table.variant_id,
+              size: product_variant.sizes?.name ?? "Size",
 
-              price: variant.price,
-              stock: variant.stock,
-              quantity: item.quantity
+              price: product_variant.price,
+              stock: product_variant.stock,
+              quantity: table.quantity
             };
 
           })
@@ -142,9 +149,9 @@ function CartStateProvider({ children, storageKey, userId }) {
         setCartItems(formattedCart);
 
 
-      } catch (error) {
+      } catch (err) {
 
-        console.error("Error loading cart:", error);
+        console.error("Error loading cart:", err);
 
         if (isActive) {
           setCartItems([]);
@@ -184,12 +191,14 @@ function CartStateProvider({ children, storageKey, userId }) {
 
 
   // إضافة منتج للسلة
- 
   const addToCart = async (product, quantity, selectedVariant) => {
 
+   
+  
     const cartItem = {
       id: product.id,
-      name: product.name,
+      name:product.name,
+      name_ar:product.name_ar,
       image_url: product.image_url,
 
       variantId: selectedVariant.id,
@@ -223,6 +232,7 @@ function CartStateProvider({ children, storageKey, userId }) {
             item.variantId === cartItem.variantId
               ? {
                   ...item,
+                  ...cartItem,
                   quantity: Math.min(
                     item.stock,
                     item.quantity + cartItem.quantity
@@ -256,14 +266,9 @@ function CartStateProvider({ children, storageKey, userId }) {
       // لو المنتج موجود
       if (existingItem) {
 
-        const newQuantity = Math.min(
-          cartItem.stock,
-          existingItem.quantity + cartItem.quantity
-        );
-
         const { error: updateError } = await supabase
           .from("cart_items")
-          .update({ quantity: newQuantity })
+          .update({ quantity: Math.min(cartItem.stock,existingItem.quantity + cartItem.quantity) })
           .eq("id", existingItem.id);
 
         if (updateError) throw updateError;
@@ -277,12 +282,12 @@ function CartStateProvider({ children, storageKey, userId }) {
           if (itemExists) {
             return prevItems.map((item) =>
               item.variantId === selectedVariant.id
-                ? { ...item, quantity: newQuantity }
+                ? { ...item,...cartItem, quantity: Math.min(cartItem.stock,existingItem.quantity + cartItem.quantity) }
                 : item
             );
           }
 
-          return [...prevItems, { ...cartItem, quantity: newQuantity }];
+          return [...prevItems, { ...cartItem, quantity:Math.min(cartItem.stock,existingItem.quantity + cartItem.quantity) }];
 
         });
 

@@ -9,15 +9,16 @@
     "wishlist": "WISH LIST",
     "orders": "TRACK ORDERS",
     "about": "ABOUT",
-    "search": "Search in products",
+    "search": "SEARCH IN PRODUCTS",
     "account": "MY ACCOUNT",
     "welcomeBack": "Welcome Back",
     "welcome": "WELCOME TO SAUDI",
     "guest": "Welcome Guest",
     "signIn": "SIGN IN",
     "signOut": "Sign Out",
-    "createAccount": "Create Account",
-    "bag": "My Bag",
+    "login" : "LOGIN",
+    "createAccount": "CREATE ACCOUNT",
+    "bag": "MY BAG",
     "discover": "DISCOVER SAUDI",
     "searchTitle": "What are you looking for?",
     "searchPlaceholder": "Search products...",
@@ -52,13 +53,143 @@
   "empty": "No products found in this collection.",
   "categoriesError": "Failed to retrieve categories.",
   "categoryNotFound": "Category not found.",
-  "fetchError": "An error occurred while retrieving data. Please try again."
+  "fetchError": "An error occurred while retrieving data. Please try again.",
+  "trak" : "TRACK ORDERS",
+  "wish" : "WISH LIST"
   },
   "categories": {
   "suits": "Suits & Blazers",
   "casual": "Casual Luxury",
   "trousers": "Essential Trousers"
+  },
+  "card":{
+    "modern" : "MODERN ESSENTIALS",
+    "outstock" : "OUT OF STOCK",
+    "from" : "FROM"
+  },
+
+
+  "productDetails": {
+    "loading": "SAUDI_LOADING...",
+    "error": "An error occurred. Please try again.",
+    "empty": "Product not found",
+    "addedToCart": "Product added to your bag successfully",
+    "description": "A refined minimalist wardrobe essential crafted from breathable luxury fabric. Designed for a relaxed yet tailored fit.",
+    "selectSize": "Select Size",
+    "size": "Size",
+    "availableStock": "Available Stock",
+    "removeFromWishlist": "REMOVE FROM WISHLIST",
+    "addToWishlist": "ADD TO WISHLIST",
+    "selectASize": "SELECT A SIZE",
+    "outOfStock": "OUT OF STOCK",
+    "addToCart": "ADD TO CART",
+    "currency": "EGP"
+  },
+
+
+
+  "cart": {
+    "title": "CART",
+    "subtitle": "YOUR SELECTED PIECES",
+    "products": "PRODUCTS",
+    "clearCart": "CLEAR CART",
+    "emptyTitle": "YOUR CART IS EMPTY",
+    "emptyDescription": "Discover our latest collection.",
+    "continueShopping": "CONTINUE SHOPPING",
+    "decreaseQuantity": "Decrease quantity",
+    "increaseQuantity": "Increase quantity",
+    "quantity": "QUANTITY",
+    "removeProduct": "Remove product",
+    "yourOrder": "SAUDI / YOUR ORDER",
+    "orderSummary": "ORDER SUMMARY",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "shippingDescription": "Calculated at checkout",
+    "total": "Total",
+    "proceedToCheckout": "PROCEED TO CHECKOUT",
+    "secureCheckout": "SECURE CHECKOUT",
+    "currency": "EGP"
+  },
+  
+  "checkout": {
+    "backToBag": "BACK TO BAG",
+    "completePurchase": "COMPLETE YOUR PURCHASE",
+    "title": "CHECKOUT",
+    "description": "A few final details before your selected pieces are on their way to you.",
+    "shippingDetails": "Shipping Details",
+    "fullName": "Full Name",
+    "fullNamePlaceholder": "Your full name",
+    "phoneNumber": "Phone Number",
+    "phonePlaceholder": "Your phone number",
+    "governorate": "Governorate",
+    "governoratePlaceholder": "Your governorate",
+    "city": "City",
+    "cityPlaceholder": "Your city",
+    "fullAddress": "Full Address",
+    "addressPlaceholder": "Street, building, apartment...",
+    "paymentMethod": "Payment Method",
+    "cashOnDelivery": "Cash on Delivery",
+    "yourSelection": "Your Selection",
+    "items": "ITEMS",
+    "size": "Size",
+    "currency": "EGP",
+    "decreaseQuantity": "Decrease quantity",
+    "increaseQuantity": "Increase quantity",
+    "delete": "Delete",
+    "subtotal": "Subtotal",
+    "delivery": "Delivery",
+    "total": "Total",
+    "payment": "Payment",
+    "processing": "PROCESSING...",
+    "placeOrder": "PLACE YOUR ORDER",
+    "thankYou": "THANK YOU FOR CHOOSING SAUDI",
+    "emptyCart": "Your cart is empty",
+    "fillFields": "Please fill in all fields",
+    "invalidPhone": "Phone number must be 11 digits",
+    "orderError": "Something went wrong while placing your order."
+  },
+  
+  "orderSuccess": {
+    "orderNotFound": "Order information not found.",
+    "phoneNotFound": "Phone number not found. Please contact customer service.",
+    "orderConfirmed": "ORDER CONFIRMED",
+    "thankYou": "Thank You.",
+    "successMessage": "Your order has been placed successfully.",
+    "orderSummary": "Order Summary",
+    "orderId": "YOUR ORDER ID",
+    "copyOrderId": "COPY ORDER ID",
+    "copied": "Order ID copied successfully",
+    "copyFailed": "Unable to copy Order ID. Please copy it manually.",
+    "keepOrderId": "IMPORTANT — KEEP YOUR ORDER ID",
+    "keepOrderMessage": "Please save your Order ID. You will need it along with your phone number to track your order later.",
+    "lostOrderId": "Lost your Order ID? Don't worry. Contact our customer service team and provide your phone number to retrieve it.",
+    "loading": "Loading your order...",
+    "customerDetails": "CUSTOMER DETAILS",
+    "name": "Name",
+    "phone": "Phone",
+    "city": "City",
+    "payment": "Payment",
+    "cashOnDelivery": "Cash on Delivery",
+    "address": "Address",
+    "yourItems": "YOUR ITEMS",
+    "size": "Size",
+    "quantity": "Qty",
+    "perPiece": "piece",
+    "subtotal": "Subtotal",
+    "delivery": "Delivery",
+    "total": "Total",
+    "continueShopping": "CONTINUE SHOPPING",
+    "backHome": "BACK TO HOME",
+    "footer": "SAUDI — ELEVATE YOUR STYLE",
+    "currency": "EGP",
+    "orderError": "Something went wrong while loading your order."
   }
+
+
+
+
+
+
 }
 
 

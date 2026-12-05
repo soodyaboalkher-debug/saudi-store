@@ -16,6 +16,7 @@
     "guest": "زائر",
     "signIn": "تسجيل الدخول",
     "signOut": "تسجيل الخروج",
+    "login" : "تسجيل الدخول",
     "createAccount": "إنشاء حساب",
     "bag": "حقيبتي",
     "discover": "اكتشف SAUDI",
@@ -51,11 +52,140 @@
   "empty": "لا توجد منتجات في هذه المجموعة.",
   "categoriesError": "تعذر تحميل الأقسام.",
   "categoryNotFound": "القسم غير موجود.",
-  "fetchError": "حدث خطأ أثناء تحميل البيانات. حاول مرة أخرى."
+  "fetchError": "حدث خطأ أثناء تحميل البيانات. حاول مرة أخرى.",
+  "track" : "تتبع اوردراتك",
+  "wish" : "مفضلتى "
   },
   "categories": {
     "suits": "البدل والجاكيتات",
     "casual": "كاجوال فاخر",
     "trousers": "البناطيل الأساسية"
+  },
+   "card":{
+    "modern" : "اساسيات عصرية",
+    "outstock" : "انتهي من المخزون",
+    "from" : "من"
+  },
+
+
+  "productDetails": {
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ. يرجى المحاولة مرة أخرى.",
+    "empty": "المنتج غير موجود",
+    "addedToCart": "تمت إضافة المنتج إلى حقيبتك بنجاح",
+    "description": "قطعة أساسية بتصميم بسيط وأنيق، مصنوعة من خامات فاخرة تسمح بمرور الهواء، لتمنحك الراحة والمظهر المتناسق.",
+    "selectSize": "اختر المقاس",
+    "size": "المقاس",
+    "availableStock": "الكمية المتاحة",
+    "removeFromWishlist": "إزالة من المفضلة",
+    "addToWishlist": "إضافة إلى المفضلة",
+    "selectASize": "اختر المقاس",
+    "outOfStock": "نفدت الكمية",
+    "addToCart": "أضف إلى حقيبة التسوق",
+    "currency": "جنيه"
+  },
+
+
+  "cart": {
+    "title": "حقيبة التسوق",
+    "subtitle": "القطع التي اخترتها",
+    "products": "المنتجات",
+    "clearCart": "إفراغ الحقيبة",
+    "emptyTitle": "حقيبة التسوق فارغة",
+    "emptyDescription": "اكتشف أحدث مجموعاتنا.",
+    "continueShopping": "مواصلة التسوق",
+    "decreaseQuantity": "تقليل الكمية",
+    "increaseQuantity": "زيادة الكمية",
+    "quantity": "الكمية",
+    "removeProduct": "إزالة المنتج",
+    "yourOrder": "SAUDI / طلبك",
+    "orderSummary": "ملخص الطلب",
+    "subtotal": "المجموع الفرعي",
+    "shipping": "الشحن",
+    "shippingDescription": "يتم حساب تكلفة الشحن عند إتمام الطلب",
+    "total": "الإجمالي",
+    "proceedToCheckout": "إتمام عملية الشراء",
+    "secureCheckout": "عملية شراء آمنة",
+    "currency": "جنيه"
+  },
+  
+  "checkout": {
+    "backToBag": "العودة إلى السلة",
+    "completePurchase": "أكمل عملية الشراء",
+    "title": "إتمام الطلب",
+    "description": "بعض التفاصيل الأخيرة قبل وصول القطع التي اخترتها إليك.",
+    "shippingDetails": "بيانات الشحن",
+    "fullName": "الاسم بالكامل",
+    "fullNamePlaceholder": "اكتب اسمك بالكامل",
+    "phoneNumber": "رقم الهاتف",
+    "phonePlaceholder": "اكتب رقم هاتفك",
+    "governorate": "المحافظة",
+    "governoratePlaceholder": "اكتب اسم المحافظة",
+    "city": "المدينة",
+    "cityPlaceholder": "اكتب اسم المدينة",
+    "fullAddress": "العنوان بالتفصيل",
+    "addressPlaceholder": "الشارع، المبنى، الشقة...",
+    "paymentMethod": "طريقة الدفع",
+    "cashOnDelivery": "الدفع عند الاستلام",
+    "yourSelection": "المنتجات المختارة",
+    "items": "منتجات",
+    "size": "المقاس",
+    "currency": "جنيه",
+    "decreaseQuantity": "تقليل الكمية",
+    "increaseQuantity": "زيادة الكمية",
+    "delete": "حذف",
+    "subtotal": "المجموع الفرعي",
+    "delivery": "التوصيل",
+    "total": "الإجمالي",
+    "payment": "الدفع",
+    "processing": "جارٍ تنفيذ الطلب...",
+    "placeOrder": "تأكيد الطلب",
+    "thankYou": "شكرًا لاختيارك SAUDI",
+    "emptyCart": "سلة التسوق فارغة",
+    "fillFields": "من فضلك أكمل جميع البيانات",
+    "invalidPhone": "يجب أن يتكون رقم الهاتف من 11 رقمًا",
+    "orderError": "حدث خطأ أثناء تنفيذ الطلب."
+  },
+  
+  "orderSuccess": {
+    "orderNotFound": "لم يتم العثور على بيانات الطلب.",
+    "phoneNotFound": "لم يتم العثور على رقم الهاتف. يرجى التواصل مع خدمة العملاء.",
+    "orderConfirmed": "تم تأكيد الطلب",
+    "thankYou": "شكرًا لك.",
+    "successMessage": "تم تسجيل طلبك بنجاح.",
+    "orderSummary": "ملخص الطلب",
+    "orderId": "رقم طلبك",
+    "copyOrderId": "نسخ رقم الطلب",
+    "copied": "تم نسخ رقم الطلب بنجاح",
+    "copyFailed": "تعذر نسخ رقم الطلب. يرجى نسخه يدويًا.",
+    "keepOrderId": "مهم — احتفظ برقم الطلب",
+    "keepOrderMessage": "يرجى الاحتفاظ برقم الطلب، ستحتاج إليه مع رقم هاتفك لمتابعة طلبك لاحقًا.",
+    "lostOrderId": "فقدت رقم الطلب؟ لا تقلق. تواصل مع خدمة العملاء وقدم رقم هاتفك لاستعادته.",
+    "loading": "جارٍ تحميل طلبك...",
+    "customerDetails": "بيانات العميل",
+    "name": "الاسم",
+    "phone": "رقم الهاتف",
+    "city": "المدينة",
+    "payment": "طريقة الدفع",
+    "cashOnDelivery": "الدفع عند الاستلام",
+    "address": "العنوان",
+    "yourItems": "المنتجات المطلوبة",
+    "size": "المقاس",
+    "quantity": "الكمية",
+    "perPiece": "للقطعة",
+    "subtotal": "المجموع الفرعي",
+    "delivery": "التوصيل",
+    "total": "الإجمالي",
+    "continueShopping": "متابعة التسوق",
+    "backHome": "العودة للرئيسية",
+    "footer": "SAUDI — ارتقِ بأناقتك",
+    "currency": "جنيه",
+    "orderError": "حدث خطأ أثناء تحميل الطلب."
   }
+
+
+
+
+
+
 }

@@ -3,8 +3,17 @@ import { FaHeart} from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { useWish } from "../context/WishContext";
 import { LoaderCircle } from "lucide-react";
+import { useTranslation } from "react-i18next";
+
 
 const Card = ({ product }) => {
+
+  const {i18n , t} = useTranslation();
+  const productName = i18n.language === "ar"
+  ? product.name_ar : product.name;
+
+
+  
   const { wishListItem, toggleWishList ,wishActionLoading } = useWish();
 
 
@@ -27,21 +36,18 @@ const Card = ({ product }) => {
 
         <Link
           to={`/products/${product.id}`}
-          aria-label={`View ${product.name}`}
+          aria-label={`View ${productName}`}
           className="block h-full w-full"
         >
           <img
             src={product.image_url || "/cauol.jpg"}
-            alt={product.name}
+            alt={productName}
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
         </Link>
 
-        {/* Edition Label */}
-        <span className="absolute left-3 top-3 bg-[#F7F5F0] px-3 py-1.5 text-[9px] tracking-[0.18em] text-[#34312C]">
-          SAUDI EDITION
-        </span>
+     
 
         {/* Wishlist */}
         <button
@@ -78,13 +84,13 @@ const Card = ({ product }) => {
             className="block truncate text-[13px] font-medium 
             tracking-wide text-[#262626] transition-colors hover:text-[#A39585]"
           >
-            {product.name}
+            {productName}
           </Link>
 
          
 
           <p className="mt-2 text-[10px] tracking-[0.16em] text-[#999087]">
-            MODERN ESSENTIALS
+            {t("card.modern")}
           </p>
 
         </div>
@@ -96,7 +102,7 @@ const Card = ({ product }) => {
            product.minPrice !== undefined ? (
             <>
               <span className="block text-[9px] tracking-wider text-[#999087]">
-                FROM
+                {t("card.from")}
               </span>
 
               <p className="mt-1 text-xs font-medium tracking-wide text-[#262626]">
@@ -105,7 +111,7 @@ const Card = ({ product }) => {
             </>
           ) : (
             <span className="text-[10px] tracking-wide text-[#999087]">
-              OUT OF STOCK
+             {t("card.outstock")}
             </span>
           )}
         </div>

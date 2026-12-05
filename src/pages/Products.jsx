@@ -8,10 +8,13 @@ import { useTranslation } from "react-i18next";
 
 function Products() {
 
-  const { t } = useTranslation();
+  const { t , i18n } = useTranslation();
 
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
+
+  
+  
   const [categoriesLoading, setCategoriesLoading] = useState(true);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -63,26 +66,29 @@ function Products() {
 
   
 
-  const filtredProducts = products.filter((product) => {
+ const filtredProducts = products.filter((product) => {
 
-    // 1. Search condition
-    const matchesSearch = product.name
-      .toLowerCase()
-      .includes(search.trim().toLowerCase());
+  const productName = i18n.language === "ar"
+    ? product.name_ar
+    : product.name;
 
-    // 2. Price condition
-    const matchesPrice = hasPriceFilter? 
-    ( product.product_variants?.some((variant) => {
-       return (variant.stock > 0 
-        && Number(variant.price) >= min 
-        &&Number(variant.price) <= max);
-      }) ?? false
-  
-    ): true;
-      
+  // Search condition
+  const matchesSearch = productName
+    ?.toLowerCase()
+    .includes(search.trim().toLowerCase());
 
-    // 3. Final result
-    return matchesSearch && matchesPrice;
+  // Price condition
+  const matchesPrice = hasPriceFilter
+    ? (product.product_variants?.some((variant) => {
+        return (
+          variant.stock > 0 &&
+          Number(variant.price) >= min &&
+          Number(variant.price) <= max
+        );
+      }) ?? false)
+    : true;
+
+  return matchesSearch && matchesPrice;
   });
 
 
@@ -133,10 +139,13 @@ function Products() {
       try {
         let query = supabase
           .from("products")
-          .select(`* ,product_variants(
+          .select(
+            `*,
+            product_variants(
             price,
             stock
-            )`)
+            )`
+          )
           .order("id", { ascending: true });
 
         if (selectedCategory !== "all") {
@@ -254,7 +263,11 @@ function Products() {
            {t("products.all")}
           </button>
 
-          {categories.map((cate) => (
+          {categories.map((cate) => {
+          const categoryName = i18n.language === "ar"
+          ? cate.name_ar : cate.name
+
+          return(
             <button
               key={cate.id}
               onClick={() =>
@@ -266,9 +279,11 @@ function Products() {
                   : "border-transparent text-[#737373] hover:border-[#A39585] hover:text-[#A39585]"
               }`}
             >
-              {cate.name}
+              {categoryName}
             </button>
-          ))}
+          )
+          }
+          )}
 
         </nav>
 

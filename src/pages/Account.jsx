@@ -11,7 +11,6 @@ import {
   MapPin,
   UserRound,
   LogOut,
- 
   ChevronRight,
   LoaderCircle,
 } from "lucide-react";

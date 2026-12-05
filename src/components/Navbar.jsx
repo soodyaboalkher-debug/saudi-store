@@ -194,7 +194,7 @@ return (
         <button
           type="button"
           onClick={changeLanguage}
-          className="text-sm font-medium"
+          className="text-sm font-medium py-1.5 px-3 hover:border-b"
         >
           {isArabic ? "English" : "العربية"}
         </button>
@@ -221,34 +221,9 @@ return (
               {t("navbar.search")}
             </span>
           </button>
-            
 
-
-          <div className="relative hidden sm:block">
-
-            {user ? (
-              
-            <Link
-              to='/account'
-              className={iconClass}
-            >
-              <UserRound size={19} strokeWidth={1.6} />
-            </Link>
-            ):(
-              <Link 
-              className={iconClass}
-              to="/login">
-                <LogIn />
-              </Link>
-            )}
-
-
-          </div>
-
-
-
-     
-
+             
+          {/* cart */}
           <Link
             to="/cart"
             aria-label="Shopping bag"
@@ -277,6 +252,64 @@ return (
               {t("navbar.bag")}
             </span>
           </Link>
+            
+
+
+          <div className="relative hidden sm:block">
+
+            {user ? (
+              
+            <Link
+              to='/account'
+              className={`relative group ${iconClass}`}
+            >
+              <UserRound size={19} strokeWidth={1.6} />
+              <span
+                className="
+                absolute left-1/2 top-full
+                -translate-x-1/2 mt-3
+                whitespace-nowrap
+                rounded-md bg-[#171717] px-3 py-2
+                text-xs text-white
+                opacity-0 invisible
+                transition-all duration-200
+                group-hover:opacity-100
+                group-hover:visible
+                "
+              >
+                {t("navbar.account")}
+
+              </span>
+            </Link>
+            ):(
+              <Link 
+              className={`relative group ${iconClass}`}
+              to="/login">
+                <LogIn />
+
+                <span
+                className="
+                absolute left-1/2 top-full
+                -translate-x-1/2 mt-3
+                whitespace-nowrap
+                rounded-md bg-[#171717] px-3 py-2
+                text-xs text-white
+                opacity-0 invisible
+                transition-all duration-200
+                group-hover:opacity-100
+                group-hover:visible
+                "
+                >{t("navbar.login")}
+                </span>
+              </Link>
+            )}
+
+
+          </div>
+
+
+
+  
 
           {/* Mobile Menu Button */}
           <button
@@ -319,14 +352,14 @@ return (
               onClick={() => setMenuOpen(false)}
               to='/myorders'
               className="text-xs tracking-[0.18em] text-[#292824]"
-              >TRACK ORDER
+              >{t("navbar.track")}
               </Link>
 
               <Link 
               onClick={() => setMenuOpen(false)}
               to='/wishlist'
               className="text-xs tracking-[0.18em] text-[#292824]"
-              >WISH LIST
+              >{t("navbar.wish")}
               </Link>
               </>
             )}

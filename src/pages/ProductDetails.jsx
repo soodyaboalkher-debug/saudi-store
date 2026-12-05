@@ -7,20 +7,24 @@ import { LoaderCircle } from 'lucide-react';
 import { useWish } from '../context/WishContext';
 import { Heart } from 'lucide-react';
 import { FaShoppingCart } from 'react-icons/fa';
+import { useTranslation } from 'react-i18next';
 
 
 
 export default function ProductDetails() {
+
+  const {i18n ,t} =useTranslation();
+
   const { id } = useParams();
   const {addToCart ,addLoading}=useCart();
   const {toggleWishList ,wishListItem}=useWish();
 
 
-  const [product,setProduct]=useState(null)
+  const [product,setProduct]=useState(null);
   const [wrong ,setWrong]=useState('');
   const [loading,setLoading]=useState(false);
   const [selectedVariant, setSelectedVariant] = useState(null);
-
+  console.log(product)
   const [quantity,setQuantity]=useState(1);
   const [showMessage, setShowMessage] = useState(false);
 
@@ -30,8 +34,9 @@ export default function ProductDetails() {
 
   const isWishList =wishListItem.some((wish) => wish.id === Number (id))
 
+  
 
-
+// get product details
 
  useEffect(() => {
 
@@ -48,20 +53,20 @@ export default function ProductDetails() {
 
             const { data, error } = await supabase
                 .from('products')
-                .select(`
-                    *,
-                    product_variants(
-                        id,
-                        price,
-                        stock,
-                        sizes(
-                            id,
-                            name
-                        )
-                    )
-                `)
-                .eq('id', id)
-                .single();
+            .select(`*,
+                product_variants(
+                  id,
+                  price,
+                  stock,
+                  sizes(
+                    id,
+                    name
+                  )
+                )
+
+            `)
+            .eq('id', id)
+            .single();
 
             if (error) throw error;
 
@@ -78,7 +83,7 @@ export default function ProductDetails() {
             console.error(err);
 
             if (isActive) {
-                setWrong('An error occurred. Please try again.');
+                setWrong(t("productDetails.error"));
             }
 
         } finally {
@@ -99,7 +104,8 @@ export default function ProductDetails() {
 }, [id]);
 
 
-
+const productName = i18n.language === "ar"
+  ? product?.name_ar : product?.name;
 
 
 
@@ -116,7 +122,7 @@ export default function ProductDetails() {
  className='bg-[#F7F5F0] h-screen flex flex-col items-center justify-center p-7 gap-4'
  >
   <LoaderCircle className='animate-spin w-11 h-11 '/>
-  <p className='text-[11px]'>SAUDI_LOADING...</p>
+  <p className='text-[11px]'>{t("productDetails.loading")}</p>
  </div>;
 
 
@@ -126,7 +132,7 @@ export default function ProductDetails() {
 
 
  if(!product) return <div className='flex items-center justify-center mt-20 p-7'
- >product is empety
+ >{t("productDetails.empty")}
  </div>;
  
  
@@ -147,13 +153,13 @@ export default function ProductDetails() {
               tracking-wide
               whitespace-nowrap
             ">
-              Product added to your bag successfully
+              {t("productDetails.addedToCart")}
             </div>
           )}
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
         
         {/* --- قسم صورة المنتج --- */}
-        <div className="w-full bg-[#E7E2D9] rounded-2xl 
+        <div className="w-full bg-[#E7E2D9] 
         overflow-hidden aspect-[3/4] flex items-center justify-center 
         border border-[#C5BCAC]/30 shadow-sm">
           <img
@@ -169,18 +175,17 @@ export default function ProductDetails() {
           <div>
             {/* عنوان المنتج */}
             <h1 className="font-serif text-3xl md:text-4xl font-normal tracking-wide mb-3">
-             {product.name}
+             {productName}
             </h1>
             
             {/* السعر */}
             <p className="text-xl md:text-2xl font-light text-[#5A524C] mb-6">
-            {selectedVariant ? selectedVariant.price : '---'} EGP
+            {selectedVariant ? selectedVariant.price : '---'} {t("productDetails.currency")}
             </p>
 
             {/* وصف المنتج */}
             <p className="text-sm md:text-base leading-relaxed text-[#6E665E] font-light mb-8">
-              A refined minimalist wardrobe essential crafted from breathable luxury fabric. 
-              Designed for a relaxed yet tailored fit.
+              {t("productDetails.description")}
             </p>
 
             {/* اختيار المقاسات (Sizes) */}
@@ -188,7 +193,7 @@ export default function ProductDetails() {
 
               
               <span className="block text-xs uppercase tracking-widest text-[#8C8275] mb-3">
-                Select Size
+                {t("productDetails.selectASize")}
               </span>
 
               <div className="flex flex-wrap gap-3">
@@ -226,7 +231,7 @@ export default function ProductDetails() {
             {/* العداد والكمية (Quantity) */}
             <div className="mb-8">
               <span className="block text-xs uppercase tracking-widest text-[#8C8275] mb-3">
-                Available Stock : {selectedVariant?.stock ?? 0}
+                {t("productDetails.availableStock")} : {selectedVariant?.stock ?? 0}
               </span>
               <div className="inline-flex items-center border border-[#C5BCAC] rounded-lg bg-transparent">
 
@@ -234,7 +239,8 @@ export default function ProductDetails() {
                 <button 
                 disabled={selectedVariant?.stock <= 0}
                  onClick={()=>setQuantity((prev)=>Math.max(1, prev -1))}
-                className="disabled:opacity-30 disabled:cursor-not-allowed px-4 py-2 text-base text-[#2C2C2C] hover:bg-[#E7E2D9] transition rounded-l-lg"
+                className="disabled:opacity-30 disabled:cursor-not-allowed 
+                px-4 py-2 text-base text-[#2C2C2C] hover:bg-[#E7E2D9] transition rounded-l-lg"
                 >
                   -
                 </button>
@@ -284,7 +290,7 @@ export default function ProductDetails() {
                 }`}
               />
 
-              {isWishList ? "REMOVE FROM WISHLIST" : "ADD TO WISHLIST"}
+              {isWishList ? t("productDetails.removeFromWishlist") : t("productDetails.addToWishlist")}
             </button>
 
             {/* Add To Cart Button */}
@@ -312,15 +318,15 @@ export default function ProductDetails() {
                 }}
             >
               {!selectedVariant
-                ? "SELECT A SIZE"
+                ? t("productDetails.selectASize")
                 : selectedVariant.stock <= 0
-                ? "OUT OF STOCK" :
+                ? t("productDetails.outOfStock") :
                 addLoading ? <LoaderCircle className='animate-spin font-bold h-10 w-10'/>
                 : <span className='flex gap-6'>
 
                   <FaShoppingCart className="h-4 w-4"/>
 
-                  ADD TO CART
+                 {t("productDetails.addToCart")}
                   
                 </span>
                  
